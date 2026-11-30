@@ -1,8 +1,12 @@
 # Checks run by `pman agent check`, the CI and the pre-commit hook, in this order.
 # Format: see docs/CHECKS.md. `pman init` never overwrites this file.
-# The game runs Lua 5.1 and only luac 5.4 is installed: this catches syntax errors, not Lua 5.2+ syntax
-# (`//`, `&`, `goto`…), which stays a review point (CLAUDE.md, « Vérifier hors jeu »).
 
+# The game runs Lua 5.1: luac5.1 also rejects Lua 5.2+ syntax (`//`, `&`, `goto`…).
 [[check]]
-name = "luac"
-run = "git ls-files -z '*.lua' | xargs -0 luac -p"
+name = "luac-game"
+run = "git ls-files -z '*.lua' ':!tools/' | xargs -0 luac5.1 -p"
+
+# Scripts in tools/ run outside the game, with Lua 5.4.
+[[check]]
+name = "luac-tools"
+run = "git ls-files -z 'tools/*.lua' | xargs -0 luac5.4 -p"

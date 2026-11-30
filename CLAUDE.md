@@ -135,17 +135,14 @@ Ordre de chargement : celui du `.toc`. Namespace partagé `ns` (`local _, ns = .
 - pman workspace: `wow` (`PMAN_WORKSPACE`, set by `.claude/settings.json`); server http://127.0.0.1:8090.
 - Projects: `ADDON`.
 - Ticket link: http://127.0.0.1:8090/wow/projects/ADDON/issues/ADDON-42
-- Workflow: skill `/pman` (`.claude/skills/pman/`) and agent `dev` (`.claude/agents/dev.md`), installed by `pman init`; CLI: `pman --help`.
+- Workflow: skill `/pman` (`.claude/skills/pman/`) and agents `dev` (`.claude/agents/dev.md`) and `reviewer` (`.claude/agents/reviewer.md`), installed by `pman init`; CLI: `pman --help`.
 <!-- pman init: end -->
 - Propre à l'addon (hors du bloc géré) :
   - Comptes : Claude agit uniquement avec le bot `claude` ; l'utilisateur est `arthur`. Label **Feature** ou **Fix**
-    posé à la création. Une branche par ticket depuis `master` (`ADDON-42-description-courte`), clé en tête du
-    sujet des commits (`ADDON-42 : …`), PR vers `master` (corps : résumé, comment tester, `pman : ADDON-42 (<lien>)`),
-    relecture tracée en `gh pr comment`, fusion par Claude (`git merge --no-ff` en local, message
-    `Fusion de la PR #N : <titre>`, puis `git push origin master` et suppression de la branche). Jamais de `--force`.
+    posé à la création. Clé en tête du sujet des commits (`ADDON-42 : …`). Livraison : voir « Delivery ».
   - Dates des commits : jamais en semaine 9h–12h ni 14h–18h (heure de Paris) ; sinon `--date` et
     `GIT_COMMITTER_DATE` juste après la plage.
-  - Vérifications (relecture et agent `dev`) : `luac -p` sur chaque fichier `.lua` modifié, aucune syntaxe Lua 5.2+
+  - Vérifications (relecture et agent `dev`) : `pman agent check KEY` (`luac -p` sur tous les `.lua`), aucune syntaxe Lua 5.2+
     dans l'addon (voir « Vérifier hors jeu »), et `tools/export.lua` sur le vrai SavedVariables si l'export change.
   - Claude ne lance pas le jeu : un ticket qui change le comportement en jeu finit en `agent request-validation`
     (étapes précises : `/reload`, quoi cliquer, résultat attendu), pas en Done.
@@ -153,3 +150,13 @@ Ordre de chargement : celui du `.toc`. Namespace partagé `ns` (`local _, ns = .
     `APP` liés par une relation, livrés ensemble.
   - Dépôt **public** : rien de personnel dans les tickets cités, les PR ni les commits (pas de SavedVariables,
     pas de nom de compte ni de personnage).
+
+## Delivery
+
+<!-- Added by `pman init`, never rewritten. The /pman skill has no default: it stops and asks while this rule says TODO. -->
+- Delivery: une branche par ticket depuis `master` (`agent start KEY --branch`) ; une fois `pman agent check KEY`
+  passé : commit(s), `git push -u origin <branche>`, PR vers `master` (`gh pr create`, titre `ADDON-42 : …`),
+  relecture tracée en `gh pr comment`, fusion par Claude (`git merge --no-ff` en local, message
+  `Fusion de la PR #N : <titre>`, dates hors plage, puis `git push origin master` et suppression de la branche).
+  Comportement en jeu changé : `agent request-validation` (Claude ne lance pas le jeu). Jamais de `--force`.
+- Checks: `.pman/checks.toml` (run by `pman agent check KEY` and `pman checks run`).

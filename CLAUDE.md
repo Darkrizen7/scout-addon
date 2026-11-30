@@ -26,7 +26,7 @@ par l'outil Rust compagnon `../scout-rs` (voir son `CLAUDE.md`).
   diagnostiquer un problème signalé en jeu.
 
 ## Vérifier hors jeu
-- Syntaxe : `luac -p Core.lua Scan.lua …` (Lua 5.4 installé ; le jeu tourne en Lua 5.1 : pas de `//`, `&`, `goto`
+- Syntaxe : `luac5.1 -p Core.lua Scan.lua …` (le jeu tourne en Lua 5.1 : pas de `//`, `&`, `goto`
   dans le code de l'addon — les scripts de `tools/` tournent, eux, en 5.4).
 - Données réelles : `lua tools/export.lua "<…>/SavedVariables/Scout.lua"` (historique) et `… --names` (noms et
   catégories) ; `lua -e 'local e={} loadfile(…,"t",e)() …'` pour inspecter `ScoutDB`.
@@ -142,8 +142,8 @@ Ordre de chargement : celui du `.toc`. Namespace partagé `ns` (`local _, ns = .
     posé à la création. Clé en tête du sujet des commits (`ADDON-42 : …`). Livraison : voir « Delivery ».
   - Dates des commits : jamais en semaine 9h–12h ni 14h–18h (heure de Paris) ; sinon `--date` et
     `GIT_COMMITTER_DATE` juste après la plage.
-  - Vérifications (relecture et agent `dev`) : `pman agent check KEY` (`luac -p` sur tous les `.lua`), aucune syntaxe Lua 5.2+
-    dans l'addon (voir « Vérifier hors jeu »), et `tools/export.lua` sur le vrai SavedVariables si l'export change.
+  - Vérifications (relecture et agent `dev`) : `pman agent check KEY` (`luac5.1 -p` sur l'addon : refuse la syntaxe Lua 5.2+, `luac5.4 -p` sur `tools/`,
+    voir « Vérifier hors jeu »), et `tools/export.lua` sur le vrai SavedVariables si l'export change.
   - Claude ne lance pas le jeu : un ticket qui change le comportement en jeu finit en `agent request-validation`
     (étapes précises : `/reload`, quoi cliquer, résultat attendu), pas en Done.
   - Le format des CSV exportés est un contrat avec `../scout-rs` : un changement = un ticket `ADDON` et un ticket

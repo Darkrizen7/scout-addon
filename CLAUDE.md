@@ -6,6 +6,7 @@ collée à l'HdV, et **un seul scan de l'HdV** partagé par tous. L'historique d
 par l'outil Rust compagnon `../scout-rs` (voir son `CLAUDE.md`).
 
 ## Façon de travailler
+- Answer concisely.
 - Claude écrit le code ; l'utilisateur relit et teste en jeu. Réponses en français, tutoiement.
 - Claude ne peut pas lancer le jeu : vérifier ce qui est vérifiable hors jeu (`luac -p`, scripts `tools/` sur le
   vrai SavedVariables, lecture du journal), et dire clairement ce qui reste à tester en jeu.

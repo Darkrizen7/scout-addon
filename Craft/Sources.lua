@@ -96,5 +96,15 @@ function Sources.Learn(line, recipe)
     return best
 end
 
+-- Niveau requis connu (maître ou patron vu), même sans source où apprendre au prix connu.
+function Sources.Req(line, recipe)
+    local t = ns.db.craft.trainer[line] and ns.db.craft.trainer[line][recipe.out]
+    if t and t.req then return t.req end
+    for _, id in ipairs(PatternsFor(recipe.name)) do
+        local req = ns.db.craft.patterns[id].req
+        if req then return req end
+    end
+end
+
 ns.Craft = ns.Craft or {}
 ns.Craft.RecordPattern = Sources.RecordPattern

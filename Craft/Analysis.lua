@@ -10,6 +10,8 @@ Analysis.FILTERS = {
     { key = "learn", label = "À apprendre",
       tip = "Pas apprises, de ton niveau, disponibles chez un maître, un marchand ou à l'HdV." },
     { key = "high", label = "Trop haut", tip = "Pas encore accessibles : jusqu'à +25 points au-dessus de ton niveau." },
+    { key = "unknown", label = "Niveau inconnu",
+      tip = "Pas apprises, niveau requis jamais vu chez un maître ni sur un patron." },
 }
 local SOON = 25
 
@@ -57,10 +59,12 @@ end
 function Analysis.Row(line, id, r, rank)
     local known = ns.char.known[id] == true
     local learn = not known and ns.Sources.Learn(line, r) or nil
+    local req = learn and learn.req
+    if not known and not req then req = ns.Sources.Req(line, r) end
     local cost, missing = ReagentCost(r)
     local unitSell = ns.Prices.Sell(r.out)
     local row = {
-        id = id, recipe = r, known = known, learn = learn, req = learn and learn.req,
+        id = id, recipe = r, known = known, learn = learn, req = req,
         cost = cost, missing = missing, complete = #missing == 0,
         sell = unitSell and unitSell * r.qty, supply = ns.Prices.Quantity(r.out) or 0,
     }
@@ -73,10 +77,11 @@ function Analysis.Row(line, id, r, rank)
     return row
 end
 
--- Niveau requis inconnu : on ne peut pas savoir si c'est apprenable, la recette n'est dans aucune case.
+-- Niveau connu mais aucune source où apprendre : la recette n'est dans aucune case.
 local function Keep(row, show, rank)
     if row.known then return show.known end
-    if not row.learn or not row.req then return false end
+    if not row.req then return show.unknown end
+    if not row.learn then return false end
     if row.req <= rank then return show.learn end
     return show.high and row.req <= rank + SOON
 end

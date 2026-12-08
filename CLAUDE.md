@@ -136,7 +136,7 @@ Ordre de chargement : celui du `.toc`. Namespace partagé `ns` (`local _, ns = .
 - pman workspace: `wow` (`PMAN_WORKSPACE`, set by `.claude/settings.json`); server http://127.0.0.1:8090.
 - Projects: `ADDON`.
 - Ticket link: http://127.0.0.1:8090/wow/projects/ADDON/issues/ADDON-42
-- Workflow: skill `/pman` (`.claude/skills/pman/`) and agents `dev` (`.claude/agents/dev.md`) and `reviewer` (`.claude/agents/reviewer.md`), installed by `pman init`; CLI: `pman --help`.
+- Workflow: skills `/pman` (start a ticket) and `/pman-assist` (plan tickets and batches), installed by `pman init`; CLI: `pman --help`.
 <!-- pman init: end -->
 - Propre à l'addon (hors du bloc géré) :
   - Comptes : Claude agit uniquement avec le bot `claude` ; l'utilisateur est `arthur`. Label **Feature** ou **Fix**
@@ -161,3 +161,5 @@ Ordre de chargement : celui du `.toc`. Namespace partagé `ns` (`local _, ns = .
   `Fusion de la PR #N : <titre>`, dates hors plage, puis `git push origin master` et suppression de la branche).
   Comportement en jeu changé : `agent request-validation` (Claude ne lance pas le jeu). Jamais de `--force`.
 - Checks: `.pman/checks.toml` (run by `pman agent check KEY` and `pman checks run`).
+
+Answer concisely.
